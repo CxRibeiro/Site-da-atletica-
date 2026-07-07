@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmados | Atl&eacute;tica Sigma</title>
+    <link rel="stylesheet" href="confirmados.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="voltar-link" href="festas.html">Voltar para festas</a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero-card">
+            <div class="hero-copy">
+                <p class="eyebrow">Quem vai no rol&ecirc;</p>
+                <h1 id="tituloEvento">Confirmados do evento</h1>
+            </div>
+
+            <article class="stat-card stat-card-hero">
+                <span>Total</span>
+                <strong id="statTotal">0</strong>
+            </article>
+
+            <div class="hero-actions">
+                <a class="btn-primary" id="novoCadastroLink" href="presenca.html">Marque sua presen&ccedil;a!</a>
+            </div>
+        </section>
+
+        <section class="success-banner" id="successBanner" hidden>
+            Presen&ccedil;a confirmada com sucesso. Seu nome j&aacute; est&aacute; na lista.
+        </section>
+
+        <section class="cards-grid" id="listaPresencas"></section>
+    </main>
+
+    <script>const params = new URLSearchParams(window.location.search);
+const evento = params.get("evento") || "Festa Sigma";
+const mostrarSucesso = params.get("sucesso") === "1";
+
+const tituloEvento = document.getElementById("tituloEvento");
+const novoCadastroLink = document.getElementById("novoCadastroLink");
+const successBanner = document.getElementById("successBanner");
+const listaPresencas = document.getElementById("listaPresencas");
+const statTotal = document.getElementById("statTotal");
+const API_ENDPOINT = "api/presencas.php";
+
+let presencas = [];
+
+tituloEvento.textContent = `Confirmados do ${evento}`;
+novoCadastroLink.href = `presenca.html?evento=${encodeURIComponent(evento)}`;
+successBanner.hidden = !mostrarSucesso;
+
+function getInitials(name) {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) {
+        return "VS";
+    }
+
+    return parts.slice(0, 2).map((part) => part[0].toUpperCase()).join("");
+}
+
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
+
+function formatCreatedAt(value) {
+    if (!value) {
+        return "Horario nao disponivel";
+    }
+
+    const normalized = value.replace("T", " ").slice(0, 16);
+    const [datePart, timePart] = normalized.split(" ");
+
+    if (!datePart || !timePart) {
+        return value;
+    }
+
+    const [year, month, day] = datePart.split("-");
+    return `${day}/${month}/${year} as ${timePart}`;
+}
+
+function updateStats(estatisticas) {
+    statTotal.textContent = estatisticas.total;
+}
+
+function renderEmptyState(messageTitle, messageBody) {
+    listaPresencas.innerHTML = `
+        <article class="empty-card">
+            <h2>${escapeHtml(messageTitle)}</h2>
+            <p>${escapeHtml(messageBody)}</p>
+            <a class="btn-primary" href="presenca.html?evento=${encodeURIComponent(evento)}">Marque sua presenca!</a>
+        </article>
+    `;
+}
+
+function renderPresencas() {
+    if (!presencas.length) {
+        renderEmptyState(
+            "Ninguem apareceu nessa lista ainda",
+            "Quando alguem marcar presenca, o card vai surgir aqui com foto ou com avatar de iniciais.",
+        );
+        return;
+    }
+
+    listaPresencas.innerHTML = presencas.map((pessoa) => `
+        <article class="pessoa-card">
+            <div class="pessoa-avatar">
+                ${pessoa.tem_foto
+                    ? `<img src="${escapeHtml(pessoa.foto_url)}" alt="Foto de ${escapeHtml(pessoa.nome_completo)}">`
+                    : `<div class="avatar-fallback">${escapeHtml(getInitials(pessoa.nome_completo))}</div>`}
+            </div>
+
+            <div class="pessoa-conteudo">
+                <div class="pessoa-topo">
+                    <h3>${escapeHtml(pessoa.nome_completo)}</h3>
+                </div>
+
+                <p class="pessoa-meta">Telefone: ${escapeHtml(pessoa.telefone)}</p>
+                <p class="pessoa-meta">Matricula: ${escapeHtml(pessoa.matricula || "Não informada")}</p>
+                <p class="pessoa-time">Confirmado em ${escapeHtml(formatCreatedAt(pessoa.created_at))}</p>
+            </div>
+        </article>
+    `).join("");
+}
+
+async function carregarPresencas() {
+    listaPresencas.innerHTML = `
+        <article class="empty-card">
+            <h2>Carregando presencas...</h2>
+            <p>Buscando os nomes salvos no banco de dados.</p>
+        </article>
+    `;
+
+    try {
+        const response = await fetch(`${API_ENDPOINT}?evento=${encodeURIComponent(evento)}`);
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Nao foi possivel buscar a lista.");
+        }
+
+        presencas = result.presencas || [];
+        updateStats(result.estatisticas || { total: 0 });
+        renderPresencas();
+    } catch (error) {
+        listaPresencas.innerHTML = `
+            <article class="empty-card">
+                <h2>Nao foi possivel carregar a lista</h2>
+                <p>${escapeHtml(error.message || "Tente novamente em instantes.")}</p>
+            </article>
+        `;
+    }
+}
+
+carregarPresencas();
+</script>
+</body>
+</html>

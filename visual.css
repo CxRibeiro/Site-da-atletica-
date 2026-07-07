@@ -1,0 +1,227 @@
+/* Variáveis de Cores (Personalize com as cores da sua atlética) */
+        :root {
+    
+    --bg-dark: #020d1f;          /* Fundo principal */
+    --bg-card: #0d1a2d;          /* Fundo dos cards de esportes */
+    --cor-primaria: #ff007f;     /* O rosa da "Diretoria" */
+    --cor-secundaria: #00f2ff;   /* O brilho neon do Odin */
+    --cor-borda: rgba(0, 242, 255, 0.35);
+    --text-light: #f4f4f4;       /* Texto branco/gelo */
+    --text-muted: #4a5d7a;       /* Texto de menor importância */
+}
+
+        body {
+            font-family: 'Arial Black', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            background: url("imagens/menu.jpeg") no-repeat center center fixed;
+            margin:0;
+font-family:Arial, sans-serif;
+
+background-size: cover;
+
+
+color:white;
+        }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: black;
+    border-bottom: 2px solid rgba(18, 231, 255, 0.9);
+}
+
+
+/* LOGO */
+
+.logo{
+
+font-size:40px;
+font-weight:bold;
+
+letter-spacing:5px;
+
+color:white;
+
+text-shadow:
+0 0 10px #00eaff,
+0 0 20px #00eaff,
+0 0 40px #00eaff;
+
+}
+
+/* MENU */
+
+.menu{
+
+display:flex;
+gap:25px;
+
+}
+
+/* BOTÃO LOJA */
+
+.btn-loja{
+
+padding:12px 30px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+color:white;
+
+font-weight:bold;
+
+background:linear-gradient(45deg,#00eaff,#0066ff);
+
+box-shadow:
+0 0 10px #00eaff,
+0 0 30px #0066ff;
+
+transition:0.3s;
+
+}
+
+.btn-loja:hover{
+
+transform:scale(1.1);
+
+box-shadow:
+0 0 20px #00eaff,
+0 0 50px #0066ff;
+
+}
+
+/* BOTÃO JUNTA-SE */
+
+.btn-junte{
+
+padding:12px 35px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+color:white;
+
+background:linear-gradient(45deg,#ff00c8,#ff4d00);
+
+box-shadow:
+0 0 15px #ff00c8,
+0 0 40px #ff4d00;
+
+animation: glow 2s infinite alternate;
+
+transition:0.3s;
+
+}
+
+.btn-junte:hover{
+
+transform:scale(1.15);
+
+}
+
+/* ANIMAÇÃO NEON */
+
+@keyframes glow{
+
+from{
+
+box-shadow:
+0 0 10px #ff00c8,
+0 0 20px #ff4d00;
+
+}
+
+to{
+
+box-shadow:
+0 0 25px #ff00c8,
+0 0 60px #ff4d00;
+
+}
+
+}
+        /* Banner Principal */
+        .hero {
+            height: 60vh;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 4rem; text-transform: uppercase; color: var(--cor-secundaria); }
+
+        /* Grid de Modalidades */
+        .secao-titulo { text-align: center; margin-top: 50px; color: var(--cor-primaria); }
+
+        .modalidades {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 40px 5%;
+    }
+
+    .card-esporte {
+        background: #0d1a2d; /* Azul Meia-Noite da imagem */
+        border: 2px solid #4a5d7a;
+        border-bottom: 5px solid #ff007f; /* Rosa Choque principal */
+        padding: 30px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        color: #f4f4f4;
+        text-align: center;
+        font-family: 'Arial Black', sans-serif;
+    }
+
+    /* Efeito de Hover (Brilho Neon) */
+    .card-esporte:hover {
+        transform: translateY(-8px);
+        border-color: #00f2ff; /* Ciano Neon */
+        box-shadow: 0 0 20px rgba(0, 242, 255, 0.4), 
+                    0 0 40px rgba(255, 0, 127, 0.2);
+        background: #162a45;
+    }
+
+    .card-esporte h3 {
+        margin: 0;
+        color: #00f2ff; /* Ciano para títulos */
+        letter-spacing: 2px;
+        font-size: 1.5rem;
+    }
+
+    .card-esporte p {
+        margin-top: 10px;
+        color: #4a5d7a;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+    }
+
+    /* Reset de estilos de botão padrão */
+    button.card-esporte {
+        width: 100%;
+        outline: none;
+    }
+
+        /* Botão de Sócio */
+        .cta-socio {
+            background: var(--cor-secundaria);
+            color: #000;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+        }

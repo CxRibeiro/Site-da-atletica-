@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festas Atl&eacute;tica</title>
+    <link rel="stylesheet" href="visualfestas.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="voltar-link" href="ideia.html">Voltar ao menu</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="titulo">
+            <h1>Eventos da Sigma</h1>
+            <p class="subtitulo">Acompanhe os pr&oacute;ximos rol&ecirc;s da atl&eacute;tica.</p>
+        </section>
+
+        <section class="duo-carrossel">
+            <article class="bloco">
+                <div class="carrossel" id="arq">
+                    <img src="imagens/arq1.jpg" class="ativo" alt="Ambiente do ARQ">
+                    <img src="imagens/arq2.jpg" alt="Festa no ARQ">
+                    <img src="imagens/arq3.jpg" alt="Noite no ARQ">
+                </div>
+
+                <div class="info">
+                    <h2>ARQ</h2>
+                    <p>Desde 2016 - @arqbncd</p>
+                    <p>Mais que um bar, uma experi&ecirc;ncia, para universitários, por universitários!</p>
+                    <p>Cheque no site os dias de funcionamento</p>
+                </div>
+            </article>
+
+            <article class="bloco">
+                <div class="carrossel" id="copo">
+                    <img src="imagens/coposujo1.png" class="ativo" alt="Ambiente do Copo Sujo">
+                    <img src="imagens/coposujo2.png" alt="Festa no Copo Sujo">
+                    <img src="imagens/coposujo3.png" alt="Drinks do Copo Sujo">
+                </div>
+
+                <div class="info">
+                    <h2>Copo Sujo</h2>
+                    <ul class="info-list">
+                        <li>Since 2000 - @barcoposujorp</li>
+                        <li>O bar universit&aacute;rio de RP</li>
+                        <li>Ter&ccedil;a a sexta - 18h, s&aacute;b 17h</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section class="eventos">
+            <div class="section-header">
+                <h2>Eventos futuros</h2>
+            </div>
+
+            <div class="tabela">
+                <div class="linha header">
+                    <span>Evento</span>
+                    <span>Data</span>
+                    <span>Marcar presen&ccedil;a</span>
+                    <span>Lista de confirmados</span>
+                    <span>Ingressos</span>
+                </div>
+
+                <div class="linha">
+                    <span data-label="Evento" class="evento-nome">ARQ</span>
+                    <span data-label="Data">18/03/2026</span>
+                    <a data-label="Marcar presen&ccedil;a" class="acao-link btn-presenca" href="presenca.html?evento=ARQ">Cadastrar</a>
+                    <a data-label="Lista de confirmados" class="acao-link btn-lista" href="confirmados.html?evento=ARQ">Ver lista</a>
+                    <a data-label="Ingressos" class="acao-link btn-compra" href="https://ingresse.com/arq-ribeirao-preto/" target="_blank" rel="noopener noreferrer">Comprar</a>
+                </div>
+
+                <div class="linha">
+                    <span data-label="Evento" class="evento-nome">Copo Sujo</span>
+                    <span data-label="Data">02/04/2026</span>
+                    <a data-label="Marcar presen&ccedil;a" class="acao-link btn-presenca" href="presenca.html?evento=Copo%20Sujo">Cadastrar</a>
+                    <a data-label="Lista de confirmados" class="acao-link btn-lista" href="confirmados.html?evento=Copo%20Sujo">Ver lista</a>
+                    <span data-label="Ingressos" class="sem-ingresso vazio">&nbsp;</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function iniciarCarrossel(id) {
+            let index = 0;
+            const imagens = document.querySelectorAll(`#${id} img`);
+
+            if (!imagens.length) {
+                return;
+            }
+
+            setInterval(() => {
+                imagens[index].classList.remove("ativo");
+                index = (index + 1) % imagens.length;
+                imagens[index].classList.add("ativo");
+            }, 5000);
+        }
+
+        iniciarCarrossel("arq");
+        iniciarCarrossel("copo");
+    </script>
+</body>
+</html>

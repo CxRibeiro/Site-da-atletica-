@@ -8,7 +8,7 @@ O **Site da Atlética Sigma** foi criado para facilitar o acesso dos estudantes 
 
 Na seção de festas, o visitante encontra informações sobre locais e eventos, podendo confirmar presença e consultar a lista de participantes. Já a seção de viagens apresenta uma experiência universitária com informações sobre destinos, roteiro, atrações e condições divulgadas na página.
 
-# Equipe e divisão de responsabilidades
+## Equipe e divisão de responsabilidades
 
 Este projeto foi desenvolvido em grupo por Cauã Ribeiro e Cristhian.
 - Cauã Ribeiro: responsável principalmente pelo desenvolvimento da aba de festas.

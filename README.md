@@ -1,4 +1,4 @@
-# 🎓 Atlética Sigma — Eventos, presença e viagens universitárias
+# Atlética Sigma — Eventos, presença e viagens universitárias
 
 > Site institucional da Atlética Sigma, desenvolvido para reunir informações sobre festas, eventos universitários e viagens em um único lugar. O projeto conta com páginas de divulgação e um sistema para confirmação e consulta de presença nos eventos.
 
@@ -7,6 +7,13 @@
 O **Site da Atlética Sigma** foi criado para facilitar o acesso dos estudantes às atividades organizadas ou divulgadas pela atlética. A página inicial funciona como um menu de navegação, direcionando o visitante para as áreas de **Festas** e **Viagens**.
 
 Na seção de festas, o visitante encontra informações sobre locais e eventos, podendo confirmar presença e consultar a lista de participantes. Já a seção de viagens apresenta uma experiência universitária com informações sobre destinos, roteiro, atrações e condições divulgadas na página.
+
+# Equipe e divisão de responsabilidades
+
+Este projeto foi desenvolvido em grupo por Cauã Ribeiro e Cristhian.
+- Cauã Ribeiro: responsável principalmente pelo desenvolvimento da aba de festas.
+- Cristhian: responsável principalmente pelo desenvolvimento da aba de vendas.
+- Trabalho em conjunto: apesar da divisão das responsabilidades, ambos colaboraram de forma geral no desenvolvimento do site, auxiliando um ao outro nas diferentes etapas do projeto.
 
 ## O problema
 
